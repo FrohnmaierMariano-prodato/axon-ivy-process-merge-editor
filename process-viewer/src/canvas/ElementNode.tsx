@@ -1,5 +1,5 @@
 import { Handle, Position, type NodeProps } from '@xyflow/react';
-import { classifyElementType, DEFAULT_SIZE, type ElementCategory } from '../model/elementCategory';
+import { classifyElementType, getElementSize, type ElementCategory } from '../model/elementCategory';
 import type { ProcessElement } from '../model/schema-types';
 import type { DiffStatus } from '../diff/types';
 import { STATUS_STYLE } from './statusColors';
@@ -63,7 +63,7 @@ function getStyle(status: DiffStatus) {
 export function ElementNode({ data }: NodeProps & { data: ElementNodeData }) {
   const { element, status } = data;
   const category = classifyElementType(element.type);
-  const size = element.visual?.size ?? DEFAULT_SIZE[category];
+  const size = getElementSize(element);
   const style = getStyle(status);
   const labelLines = elementLabelLines(element);
   const labelContent = labelLines.map((line, i) => (

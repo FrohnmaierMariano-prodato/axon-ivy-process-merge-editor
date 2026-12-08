@@ -28,7 +28,7 @@ export interface VisualConnectorLabel {
 
 export interface VisualNodeShape {
   at?: VisualPoint;
-  size?: VisualSize;
+  size?: Partial<VisualSize>;
   color?: string;
   description?: string;
   icon?: string;

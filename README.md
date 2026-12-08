@@ -29,6 +29,7 @@ Use **Single view** to explore one process file at a time.
 - Click any element to open its **detail panel** on the right, showing its type, id, and a Designer-like breakdown of its configuration (dialog signatures, call/output mappings, embedded code, parameter tables, etc.), plus the raw JSON as a fallback.
 - Press **J** with an element selected to jump into it: into a collapsed BPMN activity's embedded content, or into the target file of a `SubProcessCall`, `TriggerCall`, `DialogCall`, or `UserTask` (if it has been registered via "Open folder…"). Jumpable elements are marked with a small **＋** badge, and the detail panel shows an **"Open…"** button as an alternative to the shortcut. A breadcrumb bar lets you jump back out again.
 - The diagram supports panning, zooming, and a minimap (bottom-right) via the standard canvas controls (bottom-left).
+- Element sizes may specify only width or height; each missing dimension uses the element category's default, consistently for shapes, connectors, and canvas bounds.
 
 ![Single view: process diagram with the detail panel showing a Designer-style "Call" mapping table](process-viewer/docs/screenshots/single-view.png)
 

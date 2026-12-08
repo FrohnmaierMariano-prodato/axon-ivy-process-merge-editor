@@ -1,5 +1,5 @@
 import type { Edge, Node } from '@xyflow/react';
-import { classifyElementType, DEFAULT_SIZE } from '../model/elementCategory';
+import { getElementSize } from '../model/elementCategory';
 import { hasHiddenChildren } from '../icons/activityBadge';
 import type { Connector, ProcessDocument, ProcessElement, VisualLane, VisualPoint } from '../model/schema-types';
 import type { ProcessDiffResult } from '../diff/types';
@@ -198,8 +198,7 @@ export function layoutProcess(doc: ProcessDocument, diff?: ProcessDiffResult): L
 
   const visit = (elements: ProcessElement[], parentId: string | undefined) => {
     for (const element of elements) {
-      const category = classifyElementType(element.type);
-      const size = element.visual?.size ?? DEFAULT_SIZE[category];
+      const size = getElementSize(element);
       const center = element.visual?.at ?? { x: 0, y: 0 };
       const position = { x: center.x - size.width / 2, y: center.y - size.height / 2 };
       const status = diff?.elements.get(element.id)?.status ?? 'unchanged';
@@ -231,8 +230,7 @@ export function layoutProcess(doc: ProcessDocument, diff?: ProcessDiffResult): L
 
       if (element.boundaries && element.boundaries.length > 0) {
         for (const [i, boundary] of element.boundaries.entries()) {
-          const boundaryCategory = classifyElementType(boundary.type);
-          const boundarySize = boundary.visual?.size ?? DEFAULT_SIZE[boundaryCategory];
+          const boundarySize = getElementSize(boundary);
           const boundaryStatus = diff?.elements.get(boundary.id)?.status ?? 'unchanged';
           // A boundary event's `visual.at` is authored in the same frame as its owning activity's
           // own `at` (i.e. the activity's parent's frame), not relative to the activity itself -

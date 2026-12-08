@@ -1,4 +1,4 @@
-import type { ElementType } from './schema-types';
+import type { ElementType, ProcessElement, VisualSize } from './schema-types';
 
 export type ElementCategory =
   | 'start'
@@ -10,7 +10,7 @@ export type ElementCategory =
   | 'container'
   | 'annotation';
 
-/** Default (un-styled) size per category, used when `visual.size` is absent. */
+/** Default (un-styled) size per category, used for each missing `visual.size` dimension. */
 export const DEFAULT_SIZE: Record<ElementCategory, { width: number; height: number }> = {
   start: { width: 32, height: 32 },
   end: { width: 32, height: 32 },
@@ -77,4 +77,12 @@ export function classifyElementType(type: ElementType): ElementCategory {
   if (CONTAINER_TYPES.has(type)) return 'container';
   if (ANNOTATION_TYPES.has(type)) return 'annotation';
   return 'activity';
+}
+
+export function getElementSize(element: ProcessElement): VisualSize {
+  const defaults = DEFAULT_SIZE[classifyElementType(element.type)];
+  return {
+    width: element.visual?.size?.width ?? defaults.width,
+    height: element.visual?.size?.height ?? defaults.height
+  };
 }
